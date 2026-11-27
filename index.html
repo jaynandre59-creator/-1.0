@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>प्रीतेश भामरे | कृषी विभाग</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Hind Siliguri',sans-serif;
+ scroll-behavior:smooth;
+}
+body{
+ background:#f5faf4;
+ color:#203a27;
+}
+header{
+ background:white;
+ padding:15px 6%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 3px 15px #00000012;
+}
+.logo{
+ font-size:21px;
+ font-weight:800;
+ color:#14532d;
+}
+.logo span{color:#84cc16}
+nav{
+ display:flex;
+ align-items:center;
+ gap:20px;
+}
+nav a{
+ text-decoration:none;
+ color:#254331;
+ font-size:14px;
+ font-weight:600;
+}
+nav a:hover{color:#65a30d}
+.menu{
+ display:none;
+ font-size:27px;
+ cursor:pointer;
+}
+.hero{
+ min-height:560px;
+ display:flex;
+ align-items:center;
+ padding:70px 8%;
+ color:white;
+ background:
+ linear-gradient(90deg,#092d19ed,#164d2bc9),
+ url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85') center/cover;
+ position:relative;
+ overflow:hidden;
+}
+.hero-content{
+ max-width:720px;
+ animation:appear 1.2s ease;
+}
+.tag{
+ display:inline-block;
+ background:#84cc1630;
+ border:1px solid #a3e635;
+ padding:9px 17px;
+ border-radius:30px;
+ color:#d9f99d;
+ font-size:14px;
+ margin-bottom:22px;
+}
+.hero h1{
+ font-size:clamp(34px,5vw,58px);
+ line-height:1.3;
+ margin-bottom:18px;
+}
+.hero h1 span{color:#a3e635}
+.hero p{
+ font-size:17px;
+ line-height:1.9;
+ color:#e4f3e6;
+ margin-bottom:25px;
+}
+.btn{
+ display:inline-block;
+ text-decoration:none;
+ padding:13px 23px;
+ border-radius:8px;
+ font-weight:700;
+ font-size:15px;
+ margin:5px;
+ transition:.3s;
+}
+.primary{background:#84cc16;color:#142b16}
+.secondary{border:1px solid white;color:white}
+.btn:hover{transform:translateY(-4px)}
+.floating{
+ position:absolute;
+ right:10%;
+ bottom:65px;
+ font-size:85px;
+ animation:float 4s infinite ease-in-out;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-20px)}
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.section{padding:75px 8%}
+.heading{text-align:center;margin-bottom:40px}
+.heading small{color:#65a30d;font-weight:700;font-size:14px}
+.heading h2{color:#14532d;font-size:34px;margin:9px 0}
+.heading p{color:#718477;font-size:15px}
+.about{
+ display:grid;
+ grid-template-columns:1fr 1.3fr;
+ gap:40px;
+ align-items:center;
+}
+.profile{
+ min-height:310px;
+ background:linear-gradient(145deg,#14532d,#365f35);
+ border-radius:20px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ color:white;
+ padding:25px;
+ text-align:center;
+}
+.person{
+ width:115px;
+ height:115px;
+ border-radius:50%;
+ background:#dcfce7;
+ display:grid;
+ place-items:center;
+ font-size:50px;
+ margin-bottom:18px;
+}
+.profile h3{font-size:27px}
+.profile p{font-size:16px;color:#dcfce7;margin-top:7px}
+.about-text h2{font-size:30px;color:#14532d;margin-bottom:15px}
+.about-text p{
+ line-height:2;
+ color:#607367;
+ font-size:16px;
+ margin-bottom:15px;
+}
+.features{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin-top:25px;
+}
+.feature{
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ box-shadow:0 5px 20px #00000008;
+}
+.feature h4{color:#14532d;margin-bottom:7px;font-size:16px}
+.feature p{font-size:14px;color:#718477}
+.services{background:#edf7ed}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+.card{
+ background:white;
+ border-radius:14px;
+ padding:24px;
+ border:1px solid #e5eee5;
+ transition:.35s;
+}
+.card:hover{
+ transform:translateY(-8px);
+ box-shadow:0 15px 30px #14532d15;
+ border-color:#84cc16;
+}
+.icon{
+ width:55px;
+ height:55px;
+ border-radius:12px;
+ background:#dcfce7;
+ display:grid;
+ place-items:center;
+ font-size:28px;
+ margin-bottom:15px;
+}
+.card h3{color:#14532d;font-size:19px;margin-bottom:9px}
+.card p{color:#748477;font-size:15px;line-height:1.8;min-height:65px}
+.card a{
+ display:inline-block;
+ margin-top:15px;
+ text-decoration:none;
+ color:#4d7c0f;
+ font-size:15px;
+ font-weight:700;
+}
+.search-box{
+ max-width:600px;
+ margin:0 auto 35px;
+ display:flex;
+ background:white;
+ border:1px solid #dce9dd;
+ border-radius:12px;
+ overflow:hidden;
+ padding:5px;
+}
+.search-box input{
+ border:none;
+ outline:none;
+ flex:1;
+ padding:13px;
+ font-size:16px;
+ min-width:0;
+}
+.search-box button{
+ background:#14532d;
+ color:white;
+ border:none;
+ padding:0 20px;
+ border-radius:8px;
+ cursor:pointer;
+ font-size:15px;
+}
+.no-results{
+ display:none;
+ text-align:center;
+ color:#718477;
+ padding:20px;
+}
+.steps{max-width:850px;margin:auto}
+.step{
+ display:flex;
+ gap:20px;
+ margin-bottom:20px;
+ background:white;
+ padding:20px;
+ border-radius:12px;
+ align-items:center;
+}
+.number{
+ background:#dcfce7;
+ color:#14532d;
+ min-width:48px;
+ height:48px;
+ display:grid;
+ place-items:center;
+ border-radius:50%;
+ font-weight:800;
+ font-size:20px;
+}
+.step h3{font-size:19px;color:#14532d}
+.step p{font-size:15px;color:#718477;margin-top:5px}
+.faq{max-width:850px;margin:auto}
+details{
+ background:white;
+ margin-bottom:13px;
+ border-radius:10px;
+ padding:19px;
+ cursor:pointer;
+}
+summary{color:#14532d;font-weight:700;font-size:17px}
+details p{
+ color:#718477;
+ font-size:15px;
+ line-height:1.9;
+ padding-top:12px;
+}
+.contact{
+ background:#eaf5e9;
+ text-align:center;
+}
+.contact h2{color:#14532d;font-size:32px}
+.contact p{color:#718477;margin:12px 0 20px;font-size:16px}
+footer{
+ background:#10251a;
+ color:#d1e7d6;
+ padding:35px 8%;
+ text-align:center;
+ font-size:15px;
+ line-height:2;
+}
+footer strong{color:#a3e635}
+.reveal{
+ opacity:0;
+ transform:translateY(25px);
+ transition:.7s;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+.whatsapp{
+ position:fixed;
+ right:22px;
+ bottom:22px;
+ width:55px;
+ height:55px;
+ border-radius:50%;
+ background:#16a34a;
+ color:white;
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ text-decoration:none;
+ box-shadow:0 5px 20px #0003;
+ z-index:100;
+}
+@media(max-width:850px){
+ nav{
+  display:none;
+  position:absolute;
+  top:65px;
+  left:0;
+  width:100%;
+  background:white;
+  flex-direction:column;
+  padding:25px;
+ }
+ nav.active{display:flex}
+ .menu{display:block}
+ .about{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .floating{display:none}
+}
+@media(max-width:550px){
+ .grid,.features{grid-template-columns:1fr}
+ .hero{padding:65px 7%;min-height:520px}
+ .section{padding:55px 6%}
+ .heading h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">कृषी <span>माहिती केंद्र</span></div>
+ <div class="menu" onclick="toggleMenu()">☰</div>
+ <nav id="nav">
+  <a href="#home">मुख्यपृष्ठ</a>
+  <a href="#about">माझ्याबद्दल</a>
+  <a href="#services">शेतकरी सेवा</a>
+  <a href="#portals">शासकीय संकेतस्थळे</a>
+  <a href="#guide">माहिती व मार्गदर्शन</a>
+  <a href="#contact">संपर्क</a>
+ </nav>
+</header>
+
+<section class="hero" id="home">
+ <div class="hero-content">
+  <div class="tag">🌱 कृषी विभाग • शेतकरी मार्गदर्शन</div>
+  <h1>शेतकऱ्यांसाठी तंत्रज्ञान, <span>शेतीसाठी प्रगती!</span></h1>
+  <p>
+   प्रीतेश भामरे, ब्लॉक टेक्नॉलॉजी मॅनेजर यांच्या
+   माहिती केंद्रात आपले स्वागत आहे.
+   शेतीविषयक शासकीय योजना, ऑनलाइन अर्ज आणि
+   महत्त्वाच्या सरकारी संकेतस्थळांची माहिती आता एकाच ठिकाणी.
+  </p>
+  <a href="#portals" class="btn primary">शेतकरी सेवा पाहा →</a>
+  <a href="#about" class="btn secondary">अधिक माहिती</a>
+ </div>
+ <div class="floating">🌾</div>
+</section>
+
+<section class="section reveal" id="about">
+ <div class="heading">
+  <small>माझी ओळख</small>
+  <h2>ब्लॉक टेक्नॉलॉजी मॅनेजर</h2>
+  <p>शेतकऱ्यांना आधुनिक तंत्रज्ञानाची माहिती देण्याचा प्रयत्न</p>
+ </div>
+
+ <div class="about">
+  <div class="profile">
+   <div class="person">👨‍🌾</div>
+   <h3>प्रीतेश भामरे</h3>
+   <p>ब्लॉक टेक्नॉलॉजी मॅनेजर</p>
+   <p>कृषी विभाग</p>
+   <p style="margin-top:18px">🌿 शेतकरी सेवा आणि मार्गदर्शन</p>
+  </div>
+
+  <div class="about-text">
+   <h2>शेतकऱ्यांच्या सेवेसाठी डिजिटल माहिती</h2>
+   <p>
+    आजच्या काळात शेतीमध्ये आधुनिक तंत्रज्ञानाचा वापर
+    करणे अत्यंत महत्त्वाचे आहे. शेतकऱ्यांना शासकीय
+    योजनांची माहिती, ऑनलाइन अर्ज आणि विविध कृषी
+    सेवांचा लाभ घेणे सोपे व्हावे, हा या माहिती केंद्राचा उद्देश आहे.
+   </p>
+   <p>
+    शेतकऱ्यांना आवश्यक असलेल्या महत्त्वाच्या सरकारी
+    संकेतस्थळांची माहिती येथे एकाच ठिकाणी उपलब्ध करून
+    देण्याचा प्रयत्न केला आहे.
+   </p>
+
+   <div class="features">
+    <div class="feature">
+     <h4>🌱 सरकारी योजना</h4>
+     <p>विविध योजनांची माहिती</p>
+    </div>
+    <div class="feature">
+     <h4>🚜 शेतकरी सेवा</h4>
+     <p>ऑनलाइन सेवांची माहिती</p>
+    </div>
+    <div class="feature">
+     <h4>📱 डिजिटल शेती</h4>
+     <p>आधुनिक तंत्रज्ञानाची माहिती</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section services reveal" id="services">
+ <div class="heading">
+  <small>शेतकरी विभाग</small>
+  <h2>शेतकऱ्यांसाठी महत्त्वाच्या सेवा</h2>
+  <p>आपल्या गरजेनुसार खालील सेवा निवडा</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="icon">💰</div>
+   <h3>शासकीय अनुदान योजना</h3>
+   <p>शेतीसाठी उपलब्ध असलेल्या विविध अनुदान योजनांची माहिती मिळवा.</p>
+   <a href="#portals">माहिती पाहा →</a>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌦️</div>
+   <h3>हवामानाची माहिती</h3>
+   <p>पाऊस, तापमान आणि हवामानाचा अंदाज जाणून घ्या.</p>
+   <a href="https://mausam.imd.gov.in/" target="_blank">हवामान पाहा →</a>
+  </div>
+
+  <div class="card">
+   <div class="icon">🛡️</div>
+   <h3>पीक विमा योजना</h3>
+   <p>प्रधानमंत्री पीक विमा योजनेची माहिती आणि सेवा मिळवा.</p>
+   <a href="https://pmfby.gov.in/" target="_blank">पीक विमा पाहा →</a>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌿</div>
+   <h3>माती परीक्षण</h3>
+   <p>जमिनीची सुपीकता आणि माती परीक्षणासंबंधी माहिती मिळवा.</p>
+   <a href="https://soilhealth.dac.gov.in/" target="_blank">माहिती पाहा →</a>
+  </div>
+
+  <div class="card">
+   <div class="icon">📋</div>
+   <h3>शेतकरी ओळखपत्र</h3>
+   <p>फार्मर आयडी आणि शेतकरी नोंदणीबाबत माहिती मिळवा.</p>
+   <a href="https://mhfr.agristack.gov.in/" target="_blank">नोंदणी पाहा →</a>
+  </div>
+
+  <div class="card">
+   <div class="icon">📈</div>
+   <h3>बाजारभाव माहिती</h3>
+   <p>शेतीमालाचे बाजारभाव आणि कृषी बाजारपेठेची माहिती मिळवा.</p>
+   <a href="https://enam.gov.in/" target="_blank">बाजारभाव पाहा →</a>
+  </div>
+ </div>
+</section>
+
+<section class="section reveal" id="portals">
+ <div class="heading">
+  <small>सरकारी ऑनलाइन सेवा</small>
+  <h2>महत्त्वाची शासकीय संकेतस्थळे</h2>
+  <p>शेतकऱ्यांसाठी आवश्यक असलेल्या वेबसाइट्स एका क्लिकवर</p>
+ </div>
+
+ <div class="search-box">
+  <input id="searchInput" type="text"
+  placeholder="येथे योजनेचे किंवा वेबसाइटचे नाव शोधा...">
+  <button onclick="searchPortals()">शोधा</button>
+ </div>
+
+ <div class="grid" id="portalGrid">
+
+  <div class="card portal">
+   <div class="icon">🏛️</div>
+   <h3>महाडीबीटी शेतकरी पोर्टल</h3>
+   <p>शेतीसाठी विविध शासकीय अनुदान योजनांचे अर्ज करा.</p>
+   <a href="https://mahadbt.maharashtra.gov.in/Farmer/Login/Login" target="_blank">महाडीबीटी उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">💵</div>
+   <h3>पीएम किसान योजना</h3>
+   <p>पीएम किसान योजनेची माहिती, ई-केवायसी आणि अर्जाची स्थिती तपासा.</p>
+   <a href="https://pmkisan.gov.in/" target="_blank">पीएम किसान उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🌾</div>
+   <h3>प्रधानमंत्री पीक विमा</h3>
+   <p>पीक विमा योजना, अर्ज आणि संबंधित माहिती मिळवा.</p>
+   <a href="https://pmfby.gov.in/" target="_blank">पीक विमा उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🏢</div>
+   <h3>महाराष्ट्र कृषी विभाग</h3>
+   <p>महाराष्ट्र शासनाच्या कृषी विभागाची अधिकृत माहिती पाहा.</p>
+   <a href="https://krishi.maharashtra.gov.in/" target="_blank">संकेतस्थळ उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🪪</div>
+   <h3>फार्मर आयडी नोंदणी</h3>
+   <p>शेतकरी ओळख क्रमांक आणि नोंदणीची माहिती मिळवा.</p>
+   <a href="https://mhfr.agristack.gov.in/" target="_blank">नोंदणीसाठी येथे क्लिक करा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🌍</div>
+   <h3>मृदा आरोग्य पत्रिका</h3>
+   <p>माती परीक्षण आणि मृदा आरोग्य पत्रिकेची माहिती मिळवा.</p>
+   <a href="https://soilhealth.dac.gov.in/" target="_blank">संकेतस्थळ उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">📊</div>
+   <h3>ई-नाम बाजारपेठ</h3>
+   <p>शेतीमालाच्या ऑनलाइन बाजारपेठेची माहिती मिळवा.</p>
+   <a href="https://enam.gov.in/" target="_blank">ई-नाम उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🚜</div>
+   <h3>कृषी यांत्रिकीकरण</h3>
+   <p>शेतीसाठी लागणारी यंत्रे आणि अनुदानासंबंधी माहिती पाहा.</p>
+   <a href="https://agrimachinery.nic.in/" target="_blank">संकेतस्थळ उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🌱</div>
+   <h3>शेतकरी पोर्टल</h3>
+   <p>केंद्र सरकारच्या शेतीविषयक विविध माहितीचा लाभ घ्या.</p>
+   <a href="https://farmer.gov.in/" target="_blank">संकेतस्थळ उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">📱</div>
+   <h3>किसान सुविधा</h3>
+   <p>शेतकऱ्यांसाठी उपलब्ध असलेल्या डिजिटल सुविधांची माहिती पाहा.</p>
+   <a href="https://kisansuvidha.gov.in/" target="_blank">संकेतस्थळ उघडा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🗺️</div>
+   <h3>महाभूलेख</h3>
+   <p>आपला ७/१२ उतारा आणि ८-अ उतारा ऑनलाइन पाहा.</p>
+   <a href="https://bhulekh.mahabhumi.gov.in/" target="_blank">७/१२ पाहा →</a>
+  </div>
+
+  <div class="card portal">
+   <div class="icon">🌧️</div>
+   <h3>भारतीय हवामान विभाग</h3>
+   <p>पाऊस आणि हवामानाचा अंदाज जाणून घ्या.</p>
+   <a href="https://mausam.imd.gov.in/" target="_blank">हवामान पाहा →</a>
+  </div>
+
+ </div>
+
+ <p class="no-results" id="noResults">माफ करा, ही माहिती सापडली नाही. दुसरे नाव शोधून पाहा.</p>
+</section>
+
+<section class="section services reveal" id="guide">
+ <div class="heading">
+  <small>माहिती व मार्गदर्शन</small>
+  <h2>सरकारी वेबसाइटचा वापर कसा करावा?</h2>
+  <p>अगदी सोप्या पद्धतीने ऑनलाइन सेवा वापरा</p>
+ </div>
+
+ <div class="steps">
+  <div class="step">
+   <div class="number">१</div>
+   <div>
+    <h3>आपली आवश्यक सेवा निवडा</h3>
+    <p>वरील यादीमधून आपल्याला आवश्यक असलेली योजना किंवा सेवा निवडा.</p>
+   </div>
+  </div>
+
+  <div class="step">
+   <div class="number">२</div>
+   <div>
+    <h3>सरकारी वेबसाइट उघडा</h3>
+    <p>दिलेल्या लिंकवर क्लिक करून अधिकृत सरकारी संकेतस्थळ उघडा.</p>
+   </div>
+  </div>
+
+  <div class="step">
+   <div class="number">३</div>
+   <div>
+    <h3>आवश्यक माहिती भरा</h3>
+    <p>संकेतस्थळावर दिलेल्या सूचनांनुसार अर्ज भरा.</p>
+   </div>
+  </div>
+
+  <div class="step">
+   <div class="number">४</div>
+   <div>
+    <h3>अर्जाची स्थिती तपासा</h3>
+    <p>अर्ज केल्यानंतर उपलब्ध सुविधेनुसार अर्जाची स्थिती तपासा.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="section reveal">
+ <div class="heading">
+  <small>शेतकऱ्यांचे प्रश्न</small>
+  <h2>वारंवार विचारले जाणारे प्रश्न</h2>
+ </div>
+
+ <div class="faq">
+  <details>
+   <summary>महाडीबीटीवर अर्ज कसा करायचा?</summary>
+   <p>महाडीबीटीच्या अधिकृत वेबसाइटवर जाऊन नोंदणी करा. त्यानंतर आवश्यक योजना निवडून पात्रतेनुसार अर्ज करा.</p>
+  </details>
+
+  <details>
+   <summary>पीएम किसान योजनेची स्थिती कशी तपासायची?</summary>
+   <p>पीएम किसानच्या अधिकृत वेबसाइटवर जाऊन 'Know Your Status' या पर्यायाचा वापर करा.</p>
+  </details>
+
+  <details>
+   <summary>फार्मर आयडी म्हणजे काय?</summary>
+   <p>फार्मर आयडी म्हणजे शेतकऱ्याची स्वतंत्र ओळख क्रमांक नोंदणी. यासाठी अधिकृत फार्मर रजिस्ट्री संकेतस्थळाला भेट द्या.</p>
+  </details>
+
+  <details>
+   <summary>पीक विम्याची माहिती कुठे मिळेल?</summary>
+   <p>प्रधानमंत्री पीक विमा योजनेच्या अधिकृत वेबसाइटवर पीक विम्याची माहिती उपलब्ध आहे.</p>
+  </details>
+
+  <details>
+   <summary>या वेबसाइटवरून सरकारी अर्ज करता येतात का?</summary>
+   <p>या माहिती केंद्रावरून संबंधित सरकारी वेबसाइट उघडता येतात. प्रत्यक्ष अर्ज आणि सरकारी सेवा संबंधित अधिकृत वेबसाइटवरच उपलब्ध असतात.</p>
+  </details>
+
+  <details>
+   <summary>या माहिती केंद्राचा उपयोग कोण करू शकतो?</summary>
+   <p>शेतकरी, कृषी क्षेत्राशी संबंधित नागरिक आणि शेतीविषयक सरकारी योजनांची माहिती घेऊ इच्छिणारे सर्वजण याचा वापर करू शकतात.</p>
+  </details>
+ </div>
+</section>
+
+<section class="section contact reveal" id="contact">
+ <h2>शेतकऱ्यांच्या प्रगतीसाठी एक पाऊल!</h2>
+ <p>आधुनिक शेती, डिजिटल सेवा आणि शासकीय योजनांची माहिती मिळवा.</p>
+
+ <a href="https://krishi.maharashtra.gov.in/" target="_blank" class="btn primary">
+  महाराष्ट्र कृषी विभाग
+ </a>
+
+ <p style="margin-top:25px">
+  <strong>प्रीतेश भामरे</strong><br>
+  ब्लॉक टेक्नॉलॉजी मॅनेजर<br>
+  कृषी विभाग
+ </p>
+
+ <p>संपर्क क्रमांक येथे जोडता येईल.</p>
+</section>
+
+<footer>
+ <h2 style="color:white">कृषी <span style="color:#a3e635">माहिती केंद्र</span></h2>
+ <p>शेतकऱ्यांसाठी शासकीय योजना आणि कृषीविषयक माहिती</p>
+ <p>शेतीचा विकास • शेतकऱ्यांची प्रगती • आधुनिक तंत्रज्ञान</p>
+ <p style="margin-top:15px">© २०२६ | प्रीतेश भामरे – ब्लॉक टेक्नॉलॉजी मॅनेजर</p>
+ <p>शेतकऱ्यांच्या सेवेसाठी 🌱</p>
+ <p style="font-size:12px;margin-top:12px">
+ ही स्वतंत्र माहिती देणारी वेबसाइट आहे. ही शासकीय अधिकृत वेबसाइट नाही.
+ </p>
+</footer>
+
+<a class="whatsapp" id="whatsapp" href="#" target="_blank">✆</a>
+
+<script>
+function toggleMenu(){
+ document.getElementById('nav').classList.toggle('active');
+}
+
+// वेबसाइटवरील माहिती शोधा
+function searchPortals(){
+ const value=document.getElementById('searchInput').value.toLowerCase().trim();
+ const cards=document.querySelectorAll('.portal');
+ let count=0;
+
+ cards.forEach(card=>{
+  const match=card.innerText.toLowerCase().includes(value);
+  card.style.display=match?'':'none';
+  if(match)count++;
+ });
+
+ document.getElementById('noResults').style.display=
+ count===0?'block':'none';
+}
+
+document.getElementById('searchInput')
+.addEventListener('input',searchPortals);
+
+// स्क्रोल केल्यावर दिसणारे आकर्षक परिणाम
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+  }
+ });
+},{threshold:0.12});
+
+document.querySelectorAll('.reveal')
+.forEach(el=>observer.observe(el));
+
+// WhatsApp क्रमांक येथे भरा
+// उदाहरण: 919876543210
+const whatsappNumber='';
+
+if(whatsappNumber){
+ document.getElementById('whatsapp').href=
+ 'https://wa.me/'+whatsappNumber;
+}else{
+ document.getElementById('whatsapp').style.display='none';
+}
+</script>
+
+</body>
+</html>
